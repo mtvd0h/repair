@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+  <title layout:fragment="title">Документ ремонта</title>
+</head>
+
+<body>
+
+<section layout:fragment="content">
+
+  <div class="content-card">
+
+    <h2 class="page-title"
+        th:text="${document.id == null ? 'Создать документ' : 'Редактировать документ'}"></h2>
+
+    <form th:action="@{/documents/save}" th:object="${document}" method="post">
+
+      <input type="hidden" th:field="*{id}"/>
+
+      <div class="mb-3">
+        <label class="form-label">Оборудование</label>
+        <select th:field="*{equipment}" class="form-select" required>
+          <option th:each="e : ${equipmentList}" th:value="${e}" th:text="${e.model.name}"></option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Тип ремонта</label>
+        <select th:field="*{repairType}" class="form-select" required>
+          <option th:each="t : ${repairTypes}" th:value="${t}" th:text="${t.name}"></option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Дата</label>
+        <input type="date" th:field="*{issueDate}" class="form-control" required>
+      </div>
+
+      <button class="btn btn-success">Сохранить</button>
+      <a href="/documents" class="btn btn-secondary">Отмена</a>
+
+    </form>
+
+  </div>
+
+</section>
+
+</body>
+</html>
