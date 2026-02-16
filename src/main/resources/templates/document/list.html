@@ -3,48 +3,66 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout}">
 
-<head>
-    <title layout:fragment="title">Документы ремонта</title>
-</head>
+<div layout:fragment="content">
 
-<body>
-
-<section layout:fragment="content">
-
-    <div class="content-card">
-
-        <h2 class="page-title">Документы ремонта</h2>
-
-        <a href="/documents/create" class="btn btn-primary mb-3">Создать документ</a>
-
-        <table class="table table-striped table-bordered">
-            <thead class="table-dark">
-            <tr>
-                <th>ID</th>
-                <th>Оборудование</th>
-                <th>Тип ремонта</th>
-                <th>Дата</th>
-                <th style="width: 150px;">Действия</th>
-            </tr>
-            </thead>
-
-            <tbody>
-            <tr th:each="d : ${documents}">
-                <td th:text="${d.id}"></td>
-                <td th:text="${d.equipment.model.name}"></td>
-                <td th:text="${d.repairType.name}"></td>
-                <td th:text="${d.date}"></td>
-                <td>
-                    <a th:href="@{'/documents/edit/' + ${d.id}}" class="btn btn-sm btn-warning">Изменить</a>
-                    <a th:href="@{'/documents/delete/' + ${d.id}}" class="btn btn-sm btn-danger">Удалить</a>
-                </td>
-            </tr>
-            </tbody>
-        </table>
-
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Документы ремонта</h3>
+        <a class="btn btn-primary" th:href="@{/documents/create}">Создать документ</a>
     </div>
 
-</section>
+    <div class="card shadow-sm">
+        <div class="card-body">
 
-</body>
+            <table class="table table-hover table-striped">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Номер</th>
+                    <th>Название</th>
+                    <th>Краткое</th>
+                    <th>Дата</th>
+                    <th>Оборудование</th>
+                    <th>Тип ремонта</th>
+                    <th>Сотрудник</th>
+                    <th class="text-end">Действия</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="d : ${documents}">
+                    <td th:text="${d.id}"></td>
+                    <td th:text="${d.number}"></td>
+                    <td th:text="${d.name}"></td>
+                    <td th:text="${d.shortName}"></td>
+                    <td th:text="${d.issueDate}"></td>
+                    <td th:text="${d.equipment.name}"></td>
+                    <td th:text="${d.repairType.name}"></td>
+                    <td th:text="${d.employee.surname + ' ' + d.employee.name}"></td>
+
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-secondary"
+                           th:href="@{'/documents/edit/' + ${d.id}}">
+                            Редактировать
+                        </a>
+
+                        <a class="btn btn-sm btn-outline-primary ms-2"
+                           th:href="@{'/repair-documents/positions/document/' + ${d.id}}">
+                            Позиции
+                        </a>
+
+                        <a class="btn btn-sm btn-outline-danger ms-2"
+                           th:href="@{'/documents/delete/' + ${d.id}}"
+                           onclick="return confirm('Удалить документ?')">
+                            Удалить
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
 </html>

@@ -1,6 +1,7 @@
 package com.orgtechrepair.repair.controller;
 
 import com.orgtechrepair.repair.model.RepairDocument;
+import com.orgtechrepair.repair.service.EmployeeService;
 import com.orgtechrepair.repair.service.OfficeEquipmentService;
 import com.orgtechrepair.repair.service.RepairDocumentService;
 import com.orgtechrepair.repair.service.RepairTypeService;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/documents")
 public class RepairDocumentController {
 
+    private final EmployeeService employeeService;
     private final RepairDocumentService documentService;
     private final OfficeEquipmentService equipmentService;
     private final RepairTypeService repairTypeService;
@@ -29,6 +31,7 @@ public class RepairDocumentController {
         model.addAttribute("document", new RepairDocument());
         model.addAttribute("equipmentList", equipmentService.findAll());
         model.addAttribute("repairTypes", repairTypeService.findAll());
+        model.addAttribute("employees", employeeService.findAll());
         return "document/form";
     }
 
@@ -43,6 +46,7 @@ public class RepairDocumentController {
         model.addAttribute("document", documentService.findById(id));
         model.addAttribute("equipmentList", equipmentService.findAll());
         model.addAttribute("repairTypes", repairTypeService.findAll());
+        model.addAttribute("employees", employeeService.findAll());
         return "document/form";
     }
 

@@ -20,9 +20,13 @@ public class RepairDocumentPositionServiceImpl implements RepairDocumentPosition
     }
 
     @Override
+    public List<RepairDocumentPosition> findByDocumentId(Long documentId) {
+        return repository.findByDocumentId(documentId);
+    }
+
+    @Override
     public RepairDocumentPosition findById(Long id) {
-        return repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Позиция документа не найдена"));
+        return repository.findById(id).orElse(null);
     }
 
     @Override

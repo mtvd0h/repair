@@ -3,50 +3,73 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout}">
 
-<head>
-  <title layout:fragment="title">Документ ремонта</title>
-</head>
+<div layout:fragment="content">
 
-<body>
+  <h3 th:text="${document.id == null} ? 'Создать документ' : 'Редактировать документ'"></h3>
+  <hr>
 
-<section layout:fragment="content">
+  <form th:action="@{/documents/save}" th:object="${document}" method="post">
 
-  <div class="content-card">
+    <input type="hidden" th:field="*{id}">
 
-    <h2 class="page-title"
-        th:text="${document.id == null ? 'Создать документ' : 'Редактировать документ'}"></h2>
-
-    <form th:action="@{/documents/save}" th:object="${document}" method="post">
-
-      <input type="hidden" th:field="*{id}"/>
-
-      <div class="mb-3">
-        <label class="form-label">Оборудование</label>
-        <select th:field="*{equipment}" class="form-select" required>
-          <option th:each="e : ${equipmentList}" th:value="${e}" th:text="${e.model.name}"></option>
-        </select>
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Номер</label>
+        <input type="text" class="form-control" th:field="*{number}">
       </div>
 
-      <div class="mb-3">
-        <label class="form-label">Тип ремонта</label>
-        <select th:field="*{repairType}" class="form-select" required>
-          <option th:each="t : ${repairTypes}" th:value="${t}" th:text="${t.name}"></option>
-        </select>
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Название</label>
+        <input type="text" class="form-control" th:field="*{name}" required>
       </div>
 
-      <div class="mb-3">
-        <label class="form-label">Дата</label>
-        <input type="date" th:field="*{issueDate}" class="form-control" required>
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Краткое</label>
+        <input type="text" class="form-control" th:field="*{shortName}">
       </div>
+    </div>
 
-      <button class="btn btn-success">Сохранить</button>
-      <a href="/documents" class="btn btn-secondary">Отмена</a>
+    <div class="mb-3">
+      <label class="form-label">Дата оформления</label>
+      <input type="date" class="form-control" th:field="*{issueDate}">
+    </div>
 
-    </form>
+    <div class="mb-3">
+      <label class="form-label">Оборудование</label>
+      <select class="form-select" th:field="*{equipment}" required>
+        <option th:each="e : ${equipmentList}"
+                th:value="${e}"
+                th:text="${e.name}">
+        </option>
+      </select>
+    </div>
 
-  </div>
+    <div class="mb-3">
+      <label class="form-label">Тип ремонта</label>
+      <select class="form-select" th:field="*{repairType}" required>
+        <option th:each="rt : ${repairTypes}"
+                th:value="${rt}"
+                th:text="${rt.name}">
+        </option>
+      </select>
+    </div>
 
-</section>
+    <div class="mb-3">
+      <label class="form-label">Сотрудник</label>
+      <select class="form-select" th:field="*{employee}" required>
+        <option th:each="emp : ${employees}"
+                th:value="${emp}"
+                th:text="${emp.surname + ' ' + emp.name}">
+        </option>
+      </select>
+    </div>
 
-</body>
+    <div class="d-flex justify-content-between mt-4">
+      <a class="btn btn-secondary" th:href="@{/documents}">Назад</a>
+      <button type="submit" class="btn btn-primary">Сохранить</button>
+    </div>
+
+  </form>
+
+</div>
 </html>

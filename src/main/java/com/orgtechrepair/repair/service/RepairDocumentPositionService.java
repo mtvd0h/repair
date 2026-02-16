@@ -7,6 +7,8 @@ public interface RepairDocumentPositionService {
 
     List<RepairDocumentPosition> findAll();
 
+    List<RepairDocumentPosition> findByDocumentId(Long documentId);
+
     RepairDocumentPosition findById(Long id);
 
     RepairDocumentPosition save(RepairDocumentPosition position);

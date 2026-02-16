@@ -9,19 +9,18 @@ import java.time.LocalDate;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Getter
+@Setter
 public class OfficeEquipment {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
     private String name;
 
-    @Column(nullable = false)
     private String shortName;
 
-    @Column(nullable = false)
     private String inventoryNumber;
 
     private String factoryNumber;
@@ -29,6 +28,6 @@ public class OfficeEquipment {
     private LocalDate releaseDate;
 
     @ManyToOne
-    @JoinColumn(name = "model_id", nullable = false)
+    @JoinColumn(name = "model_id")
     private Model model;
 }

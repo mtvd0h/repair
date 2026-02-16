@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/repair-documents/positions")
@@ -19,41 +20,51 @@ public class RepairDocumentPositionController {
 
     @GetMapping("/document/{documentId}")
     public String list(@PathVariable Long documentId, Model model) {
+
         model.addAttribute("document", documentService.findById(documentId));
-        model.addAttribute("positions", positionService.findAll());
-        return "position/list";
+        model.addAttribute("positions", positionService.findByDocumentId(documentId));
+
+        return "document-positions/list";
     }
 
     @GetMapping("/create/{documentId}")
     public String createForm(@PathVariable Long documentId, Model model) {
+
         RepairDocumentPosition position = new RepairDocumentPosition();
         position.setDocument(documentService.findById(documentId));
 
         model.addAttribute("position", position);
         model.addAttribute("spareParts", sparePartService.findAll());
-        return "position/form";
+
+        return "document-positions/form";
     }
 
     @PostMapping("/save")
     public String save(@ModelAttribute RepairDocumentPosition position) {
+
         Long documentId = position.getDocument().getId();
         positionService.save(position);
+
         return "redirect:/repair-documents/positions/document/" + documentId;
     }
 
     @GetMapping("/edit/{id}")
     public String editForm(@PathVariable Long id, Model model) {
+
         RepairDocumentPosition position = positionService.findById(id);
 
         model.addAttribute("position", position);
         model.addAttribute("spareParts", sparePartService.findAll());
-        return "position/form";
+
+        return "document-positions/form";
     }
 
     @GetMapping("/delete/{id}")
     public String delete(@PathVariable Long id) {
+
         Long documentId = positionService.findById(id).getDocument().getId();
         positionService.delete(id);
+
         return "redirect:/repair-documents/positions/document/" + documentId;
     }
 }

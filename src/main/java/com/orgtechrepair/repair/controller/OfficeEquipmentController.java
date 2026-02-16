@@ -8,6 +8,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+
+import java.util.List;
+
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/equipment")
@@ -18,7 +21,9 @@ public class OfficeEquipmentController {
 
     @GetMapping
     public String list(Model model) {
-        model.addAttribute("equipmentList", equipmentService.findAll());
+        List<OfficeEquipment> list = equipmentService.findAll();
+        System.out.println(">>> equipmentList from controller = " + list);
+        model.addAttribute("equipmentList", list);
         return "equipment/list";
     }
 

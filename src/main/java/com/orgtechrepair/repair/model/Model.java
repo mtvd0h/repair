@@ -6,6 +6,8 @@ import lombok.*;
 @Entity
 @Table(name = "model")
 @Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class Model {
